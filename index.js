@@ -23,7 +23,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
 
     const usersCollection = client.db("usersInfo").collection("users");
     const tasksCollection = client.db("usersInfo").collection("tasks");
@@ -44,8 +44,21 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/tasks/featured", async (req, res) => {
+      try {
+        const tasks = await tasksCollection
+          .find({})
+          .sort({ date: 1 })
+          .limit(6)
+          .toArray();
+        res.send(tasks);
+      } catch (error) {
+        res.status(500).send({ message: "Error fetching featured tasks" });
+      }
+    });
+
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!"
     );
