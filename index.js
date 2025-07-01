@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+// const fs = require("fs");
 const { MongoClient, ServerApiVersion } = require("mongodb");
 const app = express();
 const port = process.env.PORT || 3000;
@@ -35,6 +36,13 @@ async function run() {
       const result = await tasksCollection.insertOne(newTask);
       res.send(result);
     });
+    
+//get data for my-posted
+    app.get('/tasks', async(req,res)=>{
+      const result = await tasksCollection.find().toArray();
+      console.log(result)
+      res.send(result)
+    })
 
     //users data
     app.post("/users", async (req, res) => {
@@ -43,6 +51,9 @@ async function run() {
       const result = await usersCollection.insertOne(newUser);
       res.send(result);
     });
+
+
+
 
     app.get("/tasks/featured", async (req, res) => {
       try {
@@ -57,6 +68,7 @@ async function run() {
       }
     });
 
+    
     // Send a ping to confirm a successful connection
     // await client.db("admin").command({ ping: 1 });
     console.log(

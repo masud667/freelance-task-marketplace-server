@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Design a landing page",
+    "category": "Design",
+    "mail": "client1@example.com",
+    "description": "Need a responsive landing page for a SaaS product.",
+    "deadline": "2025-07-05",
+    "budget": 500
+  },
+  {
+    "title": "Develop a mobile app",
+    "category": "Development",
+    "mail": "client2@example.com",
+    "description": "Build a cross-platform mobile app for food delivery.",
+    "deadline": "2025-07-10",
+    "budget": 1500
+  },
+  {
+    "title": "SEO optimization for blog",
+    "category": "Marketing",
+    "mail": "client3@example.com",
+    "description": "Improve Google ranking and fix SEO issues.",
+    "deadline": "2025-07-01",
+    "budget": 300
+  },
+  {
+    "title": "E-commerce website redesign",
+    "category": "Design",
+    "mail": "client4@example.com",
+    "description": "Modernize the look and improve user experience.",
+    "deadline": "2025-07-08",
+    "budget": 1000
+  },
+  {
+    "title": "Write technical documentation",
+    "category": "Writing",
+    "mail": "client5@example.com",
+    "description": "Document API endpoints and usage guidelines.",
+    "deadline": "2025-06-30",
+    "budget": 400
+  },
+  {
+    "title": "Social media marketing strategy",
+    "category": "Marketing",
+    "mail": "client6@example.com",
+    "description": "Create a 3-month marketing plan for social platforms.",
+    "deadline": "2025-07-03",
+    "budget": 600
+  },
+  {
+    "title": "Create product explainer video",
+    "category": "Video Editing",
+    "mail": "client7@example.com",
+    "description": "Make a 2-minute animated explainer video for our SaaS product.",
+    "deadline": "2025-07-06",
+    "budget": 1200
+  },
+  {
+    "title": "Logo redesign",
+    "category": "Design",
+    "mail": "client8@example.com",
+    "description": "Revamp our old logo to look more modern and minimal.",
+    "deadline": "2025-07-02",
+    "budget": 250
+  },
+  {
+    "title": "Backend API development",
+    "category": "Development",
+    "mail": "client9@example.com",
+    "description": "Build RESTful APIs for new mobile application.",
+    "deadline": "2025-07-09",
+    "budget": 1800
+  },
+  {
+    "title": "Set up Google Ads campaign",
+    "category": "Marketing",
+    "mail": "client10@example.com",
+    "description": "Launch and manage a Google Ads campaign for lead generation.",
+    "deadline": "2025-07-04",
+    "budget": 700
+  },
+  {
+    "title": "UX research & user testing",
+    "category": "Research",
+    "mail": "client11@example.com",
+    "description": "Conduct usability tests and prepare a UX improvement report.",
+    "deadline": "2025-07-07",
+    "budget": 900
+  },
+  {
+    "title": "Translate website content to Spanish",
+    "category": "Translation",
+    "mail": "client12@example.com",
+    "description": "Translate all landing pages and blog posts to Spanish.",
+    "deadline": "2025-07-11",
+    "budget": 550
+  }
+]
