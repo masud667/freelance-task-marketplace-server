@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 // const fs = require("fs");
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -36,13 +36,60 @@ async function run() {
       const result = await tasksCollection.insertOne(newTask);
       res.send(result);
     });
-    
-//get data for my-posted
-    app.get('/tasks', async(req,res)=>{
-      const result = await tasksCollection.find().toArray();
-      console.log(result)
+
+    // update task
+
+    app.put("/tasks/:id", async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const updatedTask = req.body;
+      const updatedDoc = {
+        $set: updatedTask,
+      };
+      const result = await tasksCollection.updateOne(
+        filter,
+        updatedDoc,
+        options
+      );
+      res.send(result);
+      
+    });
+
+
+    //delete  method
+    app.delete('/tasks/:id', async(req,res)=>{
+      const id = req.params.id;
+      const quary = {_id: new ObjectId(id)}
+      const result = await tasksCollection.deleteOne(quary);
       res.send(result)
     })
+
+   // Get single task by id
+app.get("/tasks/:id", async (req, res) => {
+  const id = req.params.id;
+  const query = { _id: new ObjectId(id) };
+  const result = await tasksCollection.findOne(query);
+  res.send(result);
+});
+
+// Update task by id
+app.put("/tasks/:id", async (req, res) => {
+  const id = req.params.id;
+  const updatedTask = req.body;
+  const filter = { _id: new ObjectId(id) };
+  const updateDoc = {
+    $set: updatedTask,
+  };
+  const result = await tasksCollection.updateOne(filter, updateDoc);
+  res.send(result);
+});
+
+    app.get("/tasks", async (req, res) => {
+      const result = await tasksCollection.find().toArray();
+      console.log(result);
+      res.send(result);
+    });
 
     //users data
     app.post("/users", async (req, res) => {
@@ -52,23 +99,8 @@ async function run() {
       res.send(result);
     });
 
+   
 
-
-
-    app.get("/tasks/featured", async (req, res) => {
-      try {
-        const tasks = await tasksCollection
-          .find({})
-          .sort({ date: 1 })
-          .limit(6)
-          .toArray();
-        res.send(tasks);
-      } catch (error) {
-        res.status(500).send({ message: "Error fetching featured tasks" });
-      }
-    });
-
-    
     // Send a ping to confirm a successful connection
     // await client.db("admin").command({ ping: 1 });
     console.log(
